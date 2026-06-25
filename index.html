@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprende "Antes y Después" - Español A1</title>
+  <meta name="description" content="Actividad interactiva y canción educativa para aprender a utilizar 'antes' y 'después' en español. Nivel A1.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="brand-icon">A/D</div>
+        <div class="brand-text">
+          <h1>Antes y Después</h1>
+          <p>Gramática y Rutina Diaria • Nivel A1</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button id="theme-toggle-btn" class="btn-theme-toggle" aria-label="Cambiar tema">🌙</button>
+      </div>
+    </header>
+
+    <!-- Tabs Navigation -->
+    <nav class="tabs-nav" aria-label="Navegación de actividades">
+      <button class="tab-btn active" data-tab="tab-cantamos">
+        <span>🎵</span> ¡A cantar!
+      </button>
+      <button class="tab-btn" data-tab="tab-ordenamos">
+        <span>🧩</span> Clasificar
+      </button>
+      <button class="tab-btn" data-tab="tab-quiz">
+        <span>📝</span> Completar Frases
+      </button>
+      <button class="tab-btn" data-tab="tab-timeline">
+        <span>⏳</span> Línea del Tiempo
+      </button>
+      <button class="tab-btn" data-tab="tab-profesores">
+        <span>👨‍🏫</span> Profesores
+      </button>
+    </nav>
+
+    <!-- SECTION 1: ¡A cantar! (Song karaoke) -->
+    <main id="tab-cantamos" class="tab-content active">
+      <div class="game-card">
+        <div class="card-title-area">
+          <span class="badge badge-orange">Paso 1: Escuchar y Leer</span>
+          <h2>La Canción del Día</h2>
+          <p>Escucha la canción rítmica y sigue la letra. ¡Fíjate en las palabras destacadas!</p>
+        </div>
+        
+        <div class="player-container">
+          <!-- Left side: Vinyl & controls -->
+          <div class="player-vinyl-area">
+            <div id="vinyl-disc" class="vinyl-disc">
+              <div class="vinyl-label">💿</div>
+            </div>
+            
+            <div class="player-controls">
+              <!-- Audio Source Selector -->
+              <div class="source-selector" style="margin-bottom: 0.85rem; display: flex; gap: 0.5rem; width: 100%;">
+                <button id="source-mp3" class="src-toggle-btn active" aria-label="Escuchar canción real de Gemini">🎵 Canción Gemini</button>
+                <button id="source-tts" class="src-toggle-btn" aria-label="Escuchar versión robótica sintetizada">🤖 Voz Robótica</button>
+              </div>
+
+              <!-- Hidden Audio Element -->
+              <audio id="gemini-audio" src="Agua_y_Jabón.mp3" preload="auto"></audio>
+
+              <button id="play-song-btn" class="main-audio-btn" aria-label="Reproducir canción">▶️ Escuchar Canción</button>
+              
+              <div class="speed-control">
+                <span>Velocidad:</span>
+                <input type="range" id="speed-slider" class="speed-slider" min="0.6" max="1.4" step="0.1" value="1" aria-label="Velocidad de reproducción">
+              </div>
+
+              <!-- CSS Bouncing bars -->
+              <div class="visualizer">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right side: Karaoke text -->
+          <div id="lyrics-box" class="lyrics-box" aria-live="polite">
+            <!-- Lyrics inserted via JS -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- SECTION 2: Clasificar (Drag and drop) -->
+    <section id="tab-ordenamos" class="tab-content">
+      <div class="game-card">
+        <div class="card-title-area">
+          <span class="badge badge-indigo">Paso 2: Organizar</span>
+          <h2>Ordena la Rutina</h2>
+          <p>Clasifica las acciones que se hacen <strong>antes</strong> y <strong>después</strong> de la comida principal.</p>
+        </div>
+
+        <div class="drag-game-container">
+          <!-- Anchor Routine: Lunch -->
+          <div class="anchor-routine-card">
+            🍽️ Almorzar (To have lunch)
+          </div>
+
+          <!-- Cards Pool -->
+          <div id="draggable-pool" class="draggable-items-pool">
+            <!-- Drag cards loaded by app.js -->
+          </div>
+
+          <!-- Target Columns -->
+          <div class="drag-columns-wrapper">
+            <!-- Column Antes -->
+            <div class="drag-column column-antes" id="col-antes" data-target="antes">
+              <div class="drag-column-header">🌅 Antes de almorzar</div>
+            </div>
+            <!-- Column Después -->
+            <div class="drag-column column-despues" id="col-despues" data-target="despues">
+              <div class="drag-column-header">🌇 Después de almorzar</div>
+            </div>
+          </div>
+
+          <div id="drag-feedback" class="feedback-message" aria-live="polite"></div>
+
+          <div class="controls-row">
+            <span>Arrastra o haz clic en las tarjetas para moverlas.</span>
+            <button id="reset-drag-btn" class="btn-secondary">🔄 Reiniciar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Completar Frases (Quiz) -->
+    <section id="tab-quiz" class="tab-content">
+      <div class="game-card">
+        <div class="card-title-area">
+          <span class="badge badge-orange">Paso 3: Demostrar</span>
+          <h2>Completa las Frases</h2>
+          <p>Selecciona la palabra correcta para dar sentido lógico a cada oración diaria.</p>
+        </div>
+
+        <div class="quiz-container">
+          <div class="quiz-progress-bar">
+            <div id="quiz-progress" class="quiz-progress-fill"></div>
+          </div>
+
+          <div class="quiz-question-box">
+            <p id="quiz-sentence" class="quiz-sentence"></p>
+            <p id="quiz-translation" class="quiz-translation"></p>
+          </div>
+
+          <div id="quiz-options" class="quiz-options-grid">
+            <!-- Buttons dynamically generated -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Línea del Tiempo (Interactive Timeline) -->
+    <section id="tab-timeline" class="tab-content">
+      <div class="game-card">
+        <div class="card-title-area">
+          <span class="badge badge-indigo">Paso 4: Estructurar</span>
+          <h2>Mi Día en Orden</h2>
+          <p>Usa las flechas (▲/▼) para ordenar las actividades de tu día. Observa cómo cambia la estructura de las frases.</p>
+        </div>
+
+        <div id="timeline-list" class="timeline-list">
+          <!-- Timeline elements generated by JS -->
+        </div>
+
+        <div id="timeline-sentences" class="timeline-sentence-output">
+          <!-- Dynamic sentences shown here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Rincón del Profesor (Teacher's Guide) -->
+    <section id="tab-profesores" class="tab-content">
+      <div class="game-card">
+        <div class="card-title-area">
+          <span class="badge badge-orange">Recursos para el Aula</span>
+          <h2>Guía Pedagógica y Material Imprimible</h2>
+          <p>Indicaciones didácticas para llevar esta actividad a tus clases de español como lengua extranjera (ELE).</p>
+        </div>
+
+        <div class="teacher-grid">
+          <!-- Left Column -->
+          <div class="teacher-column">
+            <div class="teacher-block">
+              <h3>🎯 Objetivos de Aprendizaje</h3>
+              <ul>
+                <li>Diferenciar y usar los marcadores temporales <strong>antes (de)</strong> y <strong>después (de)</strong> en contextos cotidianos.</li>
+                <li>Familiarizarse con el vocabulario básico de la rutina diaria (lavarse las manos, desayunar, dormir, ducharse).</li>
+                <li>Practicar la pronunciación y el ritmo de la lengua española mediante el uso de una canción.</li>
+              </ul>
+            </div>
+
+            <div class="teacher-block">
+              <h3>💡 Sugerencia Didáctica</h3>
+              <p><strong>Actividad grupal:</strong> Proyecta la sección de la canción en la pizarra digital. Haz que los alumnos canten juntos ("Antes de comer, me lavo las manos") a ritmo lento (0.8x) y suban progresivamente la velocidad. Después, pídeles que escriban su propia versión cambiando las acciones de los versos.</p>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="teacher-column">
+            <div class="teacher-block">
+              <h3>📚 Nota Gramatical (A1)</h3>
+              <p>Recuerda a los estudiantes la estructura con infinitivo:</p>
+              <ul style="list-style-type: square; margin-top: 0.5rem;">
+                <li><strong>Antes de + Infinitivo:</strong><br><em>Antes de dormir</em> (Before sleeping)</li>
+                <li><strong>Después de + Infinitivo:</strong><br><em>Después de cenar</em> (After dining)</li>
+                <li><strong>Antes / Después (solos):</strong><br><em>Estudio español y después juego fútbol.</em></li>
+              </ul>
+            </div>
+
+            <div class="teacher-block" style="text-align: center;">
+              <h3>🖨️ Ficha del Alumno</h3>
+              <p>Puedes imprimir esta página para obtener una hoja de trabajo física con la letra de la canción y los ejercicios listos para rellenar en papel.</p>
+              <button onclick="window.print()" class="btn-print">🖨️ Imprimir Ficha de Clase</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
